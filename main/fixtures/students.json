@@ -1,0 +1,35 @@
+[
+  {
+    "model": "main.student",
+    "pk": 1,
+    "fields": {
+      "first_name": "Alex",
+      "last_name": "Reyes",
+      "email": "alex.reyes@example.com",
+      "course": "BS Information Technology",
+      "year_level": 1
+    }
+  },
+  {
+    "model": "main.student",
+    "pk": 2,
+    "fields": {
+      "first_name": "Jamie",
+      "last_name": "Santos",
+      "email": "jamie.santos@example.com",
+      "course": "BS Computer Science",
+      "year_level": 2
+    }
+  },
+  {
+    "model": "main.student",
+    "pk": 3,
+    "fields": {
+      "first_name": "Taylor",
+      "last_name": "Cruz",
+      "email": "taylor.cruz@example.com",
+      "course": "BS Information Technology",
+      "year_level": 3
+    }
+  }
+]

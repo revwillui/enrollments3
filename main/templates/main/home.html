@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Records | Quiz 3 Django</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; font-family: Arial, sans-serif; color: #243047;
+            background: #f3f6fb;
+        }
+        header { background: #183b68; color: white; padding: 28px 20px; }
+        .header-inner, main { max-width: 1000px; margin: auto; }
+        header h1 { margin: 0 0 8px; font-size: 28px; }
+        header p { margin: 0; color: #dce8f7; }
+        main { padding: 32px 20px; }
+        .intro { margin-bottom: 22px; }
+        .intro h2 { margin: 0 0 8px; }
+        .count {
+            display: inline-block; padding: 7px 12px; border-radius: 20px;
+            background: #e1edff; color: #174b83; font-size: 14px;
+        }
+        .table-wrap {
+            overflow-x: auto; background: white; border-radius: 12px;
+            box-shadow: 0 5px 18px rgba(30, 55, 90, .08);
+        }
+        table { width: 100%; border-collapse: collapse; min-width: 650px; }
+        th, td { padding: 15px 17px; text-align: left; border-bottom: 1px solid #edf0f5; }
+        th { background: #eaf1fa; color: #24466f; font-size: 13px; text-transform: uppercase; }
+        tr:last-child td { border-bottom: 0; }
+        tbody tr:hover { background: #f8fbff; }
+        .empty { padding: 28px; text-align: center; color: #667085; }
+        footer { text-align: center; padding: 25px; color: #778397; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <h1>Student Records</h1>
+            <p>Quiz 3 — Introduction to Django Model, View, URL, and Template</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h2>List of Students</h2>
+            <p>Student information retrieved from the database.</p>
+            <span class="count">Total students: {{ students|length }}</span>
+        </section>
+
+        <div class="table-wrap">
+            {% if students %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Year Level</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in students %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ student.first_name }} {{ student.last_name }}</td>
+                                <td>{{ student.email }}</td>
+                                <td>{{ student.course }}</td>
+                                <td>{{ student.year_level }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <div class="empty">
+                    No student records yet. Add students through the Django admin page.
+                </div>
+            {% endif %}
+        </div>
+    </main>
+
+    <footer>Created with Django · Quiz 3</footer>
+</body>
+</html>
